@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <rect width="900" height="560" fill="#f7f7f2"/>
+  <text x="450" y="30" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Smart Lamp — circuit diagram</text>
+
+  <!-- ================= ARDUINO UNO ================= -->
+  <g transform="translate(250,150)">
+    <rect x="0" y="0" width="360" height="250" rx="14" fill="#0f7c8a" stroke="#0a5560" stroke-width="3"/>
+    <!-- USB + power jack -->
+    <rect x="-28" y="30" width="48" height="56" rx="4" fill="#bfc4c8" stroke="#7d8388" stroke-width="2"/>
+    <text x="-4" y="63" text-anchor="middle" font-size="11" fill="#333">USB</text>
+    <rect x="-20" y="170" width="38" height="50" rx="4" fill="#222"/>
+    <!-- chip -->
+    <rect x="140" y="125" width="140" height="40" rx="3" fill="#1e1e1e"/>
+    <text x="210" y="150" text-anchor="middle" font-size="11" fill="#ccc">ATmega328P</text>
+    <text x="210" y="105" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">ARDUINO UNO</text>
+
+    <!-- top digital header -->
+    <rect x="120" y="8" width="230" height="22" rx="2" fill="#1b1b1b"/>
+    <g fill="#d8b24a">
+      <rect x="128" y="14" width="10" height="10"/><rect x="146" y="14" width="10" height="10"/>
+      <rect x="164" y="14" width="10" height="10"/><rect x="182" y="14" width="10" height="10"/>
+      <rect x="200" y="14" width="10" height="10"/><rect x="218" y="14" width="10" height="10"/>
+      <rect x="236" y="14" width="10" height="10"/><rect x="254" y="14" width="10" height="10"/>
+      <rect x="272" y="14" width="10" height="10"/><rect x="290" y="14" width="10" height="10"/>
+      <rect x="308" y="14" width="10" height="10"/><rect x="326" y="14" width="10" height="10"/>
+    </g>
+    <g font-size="10" fill="#fff" text-anchor="middle">
+      <text x="133" y="44">GND</text>
+      <text x="277" y="44" font-weight="bold" fill="#ffe066">8</text>
+      <text x="331" y="44" font-weight="bold" fill="#9be79b">2</text>
+    </g>
+    <!-- bottom power/analog header -->
+    <rect x="60" y="220" width="280" height="22" rx="2" fill="#1b1b1b"/>
+    <g fill="#d8b24a">
+      <rect x="68" y="226" width="10" height="10"/><rect x="86" y="226" width="10" height="10"/>
+      <rect x="104" y="226" width="10" height="10"/><rect x="122" y="226" width="10" height="10"/>
+      <rect x="140" y="226" width="10" height="10"/><rect x="158" y="226" width="10" height="10"/>
+      <rect x="176" y="226" width="10" height="10"/><rect x="230" y="226" width="10" height="10"/>
+      <rect x="248" y="226" width="10" height="10"/><rect x="266" y="226" width="10" height="10"/>
+    </g>
+    <g font-size="10" fill="#fff" text-anchor="middle">
+      <text x="127" y="214" font-weight="bold" fill="#ffb3b3">5V</text>
+      <text x="145" y="214">GND</text>
+      <text x="168" y="202" font-size="9">GND</text>
+      <text x="235" y="214" font-weight="bold" fill="#b3d4ff">A0</text>
+    </g>
+  </g>
+
+  <!-- pin coordinates (absolute):
+       D6  = (527,169)   GND(top) = (383,169)
+       5V  = (377,381)   GND(bot) = (395,381)   A0 = (485,381) -->
+
+  <!-- ================= RESISTOR ================= -->
+  <g transform="translate(640,95)">
+    <line x1="0" y1="0" x2="18" y2="0" stroke="#999" stroke-width="3"/>
+    <rect x="18" y="-9" width="56" height="18" rx="8" fill="#e8c99a" stroke="#a88a5a" stroke-width="1.5"/>
+    <rect x="28" y="-9" width="5" height="18" fill="#c33"/>
+    <rect x="38" y="-9" width="5" height="18" fill="#c33"/>
+    <rect x="48" y="-9" width="5" height="18" fill="#8b4513"/>
+    <rect x="62" y="-9" width="4" height="18" fill="#d4af37"/>
+    <line x1="74" y1="0" x2="92" y2="0" stroke="#999" stroke-width="3"/>
+    <text x="46" y="-16" text-anchor="middle" font-size="13" fill="#333">220 Ω</text>
+  </g>
+
+  <!-- ================= LED ================= -->
+  <g transform="translate(780,70)">
+    <path d="M0,30 L0,5 A18,18 0 0 1 36,5 L36,30 Z" fill="#ffd21f" stroke="#c9a400" stroke-width="2"/>
+    <rect x="-3" y="30" width="42" height="6" fill="#f2c400" stroke="#c9a400"/>
+    <!-- legs -->
+    <line x1="9" y1="36" x2="9" y2="80" stroke="#999" stroke-width="3"/>   <!-- A long -->
+    <line x1="27" y1="36" x2="27" y2="66" stroke="#999" stroke-width="3"/> <!-- C short -->
+    <text x="9" y="104" text-anchor="middle" font-size="12" fill="#333">A (+)</text>
+    <text x="33" y="58" font-size="12" fill="#333">C (−)</text>
+    <text x="-22" y="12" text-anchor="end" font-size="14" font-weight="bold" fill="#333">LED</text>
+    <!-- glow -->
+    <circle cx="18" cy="10" r="30" fill="#ffe680" opacity="0.35"/>
+  </g>
+
+  <!-- ================= LIGHT SENSOR MODULE ================= -->
+  <g transform="translate(330,455)">
+    <rect x="0" y="0" width="230" height="70" rx="6" fill="#1d4fa8" stroke="#123675" stroke-width="2"/>
+    <circle cx="200" cy="35" r="16" fill="#f2e2b0" stroke="#8a6d2a" stroke-width="2"/>
+    <path d="M190,30 q5,-8 10,0 t10,0 M190,40 q5,-8 10,0 t10,0" stroke="#b5562a" stroke-width="2" fill="none"/>
+    <text x="110" y="62" text-anchor="middle" font-size="12" fill="#fff">Light sensor (photoresistor)</text>
+    <g fill="#d8b24a">
+      <rect x="28" y="-8" width="12" height="12"/>
+      <rect x="58" y="-8" width="12" height="12"/>
+      <rect x="88" y="-8" width="12" height="12"/>
+      <rect x="118" y="-8" width="12" height="12"/>
+    </g>
+    <g font-size="11" fill="#fff" text-anchor="middle">
+      <text x="34" y="24">VCC</text><text x="64" y="24">GND</text>
+      <text x="94" y="24">DO</text><text x="124" y="24">AO</text>
+    </g>
+  </g>
+  <!-- sensor pin tops (absolute): VCC (364,449) GND (394,449) DO (424,449) AO (454,449) -->
+
+
+  <!-- ================= BUTTON ================= -->
+  <g transform="translate(650,225)">
+    <rect x="0" y="0" width="70" height="70" rx="6" fill="#333" stroke="#111" stroke-width="2"/>
+    <circle cx="35" cy="35" r="20" fill="#2fa84f" stroke="#1d6b31" stroke-width="3"/>
+    <rect x="13" y="70" width="10" height="10" fill="#d8b24a"/>
+    <rect x="47" y="70" width="10" height="10" fill="#d8b24a"/>
+    <text x="85" y="40" font-size="14" font-weight="bold" fill="#333">Button</text>
+  </g>
+  <!-- ================= WIRES ================= -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- D6 -> resistor -->
+    <path d="M527,164 L527,95 L640,95" stroke="#f0a500"/>
+    <!-- resistor -> LED anode -->
+    <path d="M732,95 L755,95 L755,150 L789,150" stroke="#f0a500"/>
+    <!-- LED cathode -> GND (top) -->
+    <path d="M807,136 L860,136 L860,48 L383,48 L383,164" stroke="#222"/>
+    <!-- sensor VCC -> 5V -->
+    <path d="M364,449 L364,420 L377,420 L377,386" stroke="#d62828"/>
+    <!-- sensor GND -> GND (bottom) -->
+    <path d="M394,449 L394,430 L395,430 L395,386" stroke="#222"/>
+    <!-- sensor AO -> A0 -->
+    <path d="M454,449 L454,420 L485,420 L485,386" stroke="#1f6fd1"/>
+    <!-- D2 -> button -->
+    <path d="M581,164 L581,140 L625,140 L625,325 L668,325 L668,305" stroke="#2fa84f"/>
+    <!-- button -> GND (bottom) -->
+    <path d="M702,305 L702,410 L413,410 L413,386" stroke="#222"/>
+  </g>
+
+  <!-- ================= LEGEND ================= -->
+  <g transform="translate(24,80)" font-size="13" fill="#222">
+    <rect x="0" y="0" width="200" height="246" rx="8" fill="#fff" stroke="#ccc"/>
+    <text x="12" y="24" font-weight="bold">Connections</text>
+    <line x1="12" y1="46" x2="40" y2="46" stroke="#f0a500" stroke-width="4"/><text x="48" y="50">Pin 8 → 220Ω → LED A</text>
+    <line x1="12" y1="74" x2="40" y2="74" stroke="#222" stroke-width="4"/><text x="48" y="78">LED C → GND</text>
+    <line x1="12" y1="102" x2="40" y2="102" stroke="#d62828" stroke-width="4"/><text x="48" y="106">Sensor VCC → 5V</text>
+    <line x1="12" y1="130" x2="40" y2="130" stroke="#222" stroke-width="4"/><text x="48" y="134">Sensor GND → GND</text>
+    <line x1="12" y1="158" x2="40" y2="158" stroke="#1f6fd1" stroke-width="4"/><text x="48" y="162">Sensor AO → A0</text>
+    <line x1="12" y1="186" x2="40" y2="186" stroke="#2fa84f" stroke-width="4"/><text x="48" y="190">Button → pin 2</text>
+    <line x1="12" y1="214" x2="40" y2="214" stroke="#222" stroke-width="4"/><text x="48" y="218">Button → GND</text>
+    <text x="12" y="238" font-size="11" fill="#777">Sensor DO not used</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphNDBhN2VlMS1iMDkzLTQ4ODMtYjVlYy05ZDZmNGJmOThiYjkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEB8F0Y1+Ddm/ZqQPc1mfwQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozMTAyODllOS00ZjZiLTQ2YmEtYTk2ZS0xZWE0YjhjMTJmMDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonUXkv8ln11Bsdw0hDToc8wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8wrQXKEIEqdMc1lxtafQ5/ehgTsFGEt6ngbsXgQ4vYekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD6LtqgtfdWWxIZTeIZvx9wAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIERu0UxkWI6m7jeNz/YLXTr4Ce6UTfoXaskdyHQJg/IeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSDJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE0MGE3ZWUxLWIwOTMtNDg4My1iNWVjLTlkNmY0YmY5OGJiOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNiNTU1NDk2LTQ1ZmItNDJmOC05NTNhLWVkMTE4ZTg4OGNkNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDzCtBcoQgSp0xzWXG1p9Dn96GBOwUYS3qeBuxeBDi9h6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUqiwiKLJUnaNmF+agW1YzcUVmuxvRiLKA/DUE95+0xaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgghhKYYLyggLVyX5Rs09sQcIxeny/xeVaByAvRCKV8mV10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGUsWkmq/HYWD37D0hALPzfpoDLGyMh/ziuHJFLtW4i5tWA46xRqLOzsMq3GiSrdZX9WVVOE0LSpRy4QsWitKTo=</c2pa:manifest></metadata></svg>

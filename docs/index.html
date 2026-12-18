@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Lamp · Java Swing + Arduino</title>
+<style>
+:root{--bg:#0f1720;--card:#16212c;--line:#24323f;--txt:#e6edf3;--mut:#9fb0bf;--acc:#ffc83d;--acc2:#3ec7d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:var(--acc2)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,23,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--acc);margin-right:auto}
+nav a{color:var(--mut);text-decoration:none;font-size:14px} nav a:hover{color:var(--txt)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{padding:70px 0 50px;background:radial-gradient(800px 380px at 20% 0%,rgba(255,200,61,.16),transparent 60%)}
+header .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 14px}
+h1 span{color:var(--acc)}
+.lead{font-size:18px;color:var(--mut);margin:0 0 22px}
+.tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;font-size:13px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut);margin-top:10px}
+header img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px} .sub{color:var(--mut);margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px} .card p{margin:0;color:var(--mut);font-size:15px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#111;font-weight:700;margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin:10px 0 26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-align:center;min-width:150px}
+.box small{display:block;color:var(--mut)}
+.arrow{color:var(--acc);font-family:ui-monospace,Consolas,monospace;font-size:14px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{color:var(--acc);font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;background:#0b1118;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.92em}
+pre{background:#0b1118;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:13px;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;height:220px;object-fit:cover;display:block}
+figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.two img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+.note{border-left:3px solid var(--acc);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;color:var(--mut)}
+ul.clean{padding-left:18px;color:var(--mut)} ul.clean li{margin-bottom:6px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){header .grid,.two{grid-template-columns:1fr} header{padding-top:40px}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>💡 Smart Lamp</b><a href="#idea">Idea</a><a href="#steps">What we did</a><a href="#how">How it works</a><a href="#hardware">Hardware</a><a href="#photos">Photos</a><a href="#software">Software</a><a href="#code">Code</a><a href="#run">Run</a></div></nav>
+
+<header><div class="wrap grid">
+  <div>
+    <h1>Smart <span>Lamp</span></h1>
+    <p class="lead">A lamp you can switch on from a Java window or with a real button. The Arduino measures the light in the room and sends it to the computer over USB.</p>
+    <div class="tags"><span>Arduino UNO</span><span>Java Swing</span><span>USB Serial (COM)</span><span>jSerialComm</span><span>Wokwi</span></div>
+    <p class="meta">Final project · RNU · December 2026<br>Authors: [Your names] · Group: [Group]</p>
+  </div>
+  <img src="img/setup.jpg" alt="The real Smart Lamp setup next to the Wokwi simulation">
+</div></header>
+
+<section id="idea"><div class="wrap">
+  <h2>The idea</h2>
+  <p class="sub">Three things in one small system.</p>
+  <div class="cards">
+    <div class="card"><h3>🖥️ Control from the PC</h3><p>LAMP ON and LAMP OFF buttons in a Java Swing window send commands to the Arduino.</p></div>
+    <div class="card"><h3>🔘 Control by hand</h3><p>A real push button switches the lamp too, and the Java window shows the new state.</p></div>
+    <div class="card"><h3>☀️ Light sensor</h3><p>The Arduino reads the light every 0.5 s and sends the value to the computer.</p></div>
+  </div>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <h2>What we did</h2>
+  <p class="sub">From simulation to the real circuit, step by step.</p>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><h3>Simulation in Wokwi</h3><p>We built the circuit online (button, LED, light sensor) and tested the Arduino code there first.</p></div>
+    <div class="card"><div class="num">2</div><h3>Real circuit</h3><p>We connected Keyestudio modules to a real Arduino UNO on the same pins and uploaded the same code.</p></div>
+    <div class="card"><div class="num">3</div><h3>Java Swing app</h3><p>We made a window with a port list, Connect, LAMP ON and LAMP OFF buttons, a light value and a status line.</p></div>
+    <div class="card"><div class="num">4</div><h3>USB communication</h3><p>Java and Arduino talk over the COM port at 9600 baud, with one short text line per message.</p></div>
+    <div class="card"><div class="num">5</div><h3>Testing</h3><p>We tried the GUI buttons, the push button and covering the light sensor, and watched the LED react.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Both sides send simple text messages over the USB cable.</p>
+  <div class="flow">
+    <div class="box">🖥️ <b>Java window</b><small>Swing + jSerialComm</small></div>
+    <div class="arrow">ON / OFF →<br>← LAMP ON / OFF<br>← LIGHT 612</div>
+    <div class="box">🔌 <b>USB cable</b><small>COM port, 9600 baud</small></div>
+    <div class="arrow">→<br>←</div>
+    <div class="box">🟦 <b>Arduino UNO</b><small>reads button + sensor</small></div>
+    <div class="arrow">→</div>
+    <div class="box">💡 <b>LED</b><small>pin 8</small></div>
+  </div>
+  <table>
+    <tr><th>PC → Arduino</th><th>Arduino → PC</th><th>What happens</th></tr>
+    <tr><td><code>ON</code></td><td><code>LAMP ON</code></td><td>The lamp turns on</td></tr>
+    <tr><td><code>OFF</code></td><td><code>LAMP OFF</code></td><td>The lamp turns off</td></tr>
+    <tr><td>(push button pressed)</td><td><code>LAMP ON</code> / <code>LAMP OFF</code></td><td>The lamp switches state</td></tr>
+    <tr><td>—</td><td><code>LIGHT 0…1023</code></td><td>Sent every 500 ms and shown in the window</td></tr>
+  </table>
+</div></section>
+
+<section id="hardware"><div class="wrap">
+  <h2>Hardware</h2>
+  <p class="sub">Every module: <code>+</code> → 5V, <code>-</code> → GND.</p>
+  <div class="two">
+    <table>
+      <tr><th>Part</th><th>Model</th><th>Pin</th></tr>
+      <tr><td>Arduino UNO R3</td><td>Keyestudio KS0001</td><td>USB to PC</td></tr>
+      <tr><td>LED module</td><td>KS0016</td><td>D8</td></tr>
+      <tr><td>Photoresistor</td><td>KS0028</td><td>A0</td></tr>
+      <tr><td>Push button</td><td>KS0029</td><td>D2</td></tr>
+    </table>
+    <img src="img/circuit.png" alt="Circuit diagram">
+  </div>
+  <p class="note" style="margin-top:20px">Pin 8 is not a PWM pin, so on pin 8 the LED only turns on or off. For smooth brightness, use pin 9 and set <code>const int LED = 9;</code>.</p>
+</div></section>
+
+<section id="photos"><div class="wrap">
+  <h2>Photos</h2>
+  <p class="sub">The real circuit and the Wokwi simulation.</p>
+  <div class="gallery">
+    <figure><img src="img/setup.jpg" alt=""><figcaption>Full setup: real circuit and Wokwi</figcaption></figure>
+    <figure><img src="img/wokwi.jpg" alt=""><figcaption>Wokwi simulation with the code</figcaption></figure>
+    <figure><img src="img/arduino.jpg" alt=""><figcaption>Arduino UNO connected by USB</figcaption></figure>
+    <figure><img src="img/led-on.jpg" alt=""><figcaption>LED module turned on</figcaption></figure>
+    <figure><img src="img/button.jpg" alt=""><figcaption>Push button module (D2)</figcaption></figure>
+    <figure><img src="img/sensor.jpg" alt=""><figcaption>Light sensor on the breadboard (A0)</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="software"><div class="wrap">
+  <h2>Software</h2>
+  <div class="two">
+    <div>
+      <h3>Java Swing app</h3>
+      <ul class="clean">
+        <li>Lists the COM ports and connects at 9600 baud.</li>
+        <li>LAMP ON / LAMP OFF send <code>ON</code> / <code>OFF</code>.</li>
+        <li>A background <b>thread</b> reads the Arduino's messages, so the window never freezes.</li>
+        <li><code>SwingUtilities.invokeLater</code> updates the labels safely.</li>
+      </ul>
+      <h3>Arduino</h3>
+      <ul class="clean">
+        <li>Reads commands from the PC and the push button (<code>INPUT_PULLUP</code>).</li>
+        <li>Reacts only to the moment of the press, with a 50 ms debounce.</li>
+        <li>Uses <code>millis()</code> to send the light value every 500 ms without stopping the program.</li>
+      </ul>
+    </div>
+    <img src="img/gui.png" alt="Java Swing window">
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Code</h2>
+  <p class="sub">Full source code of both parts.</p>
+  <details open><summary>Arduino: SmartLamp.ino</summary><pre><code>// LED -&gt; pin 8, button -&gt; pin 2, light sensor -&gt; A0
+const int LED = 8;        // for real brightness change use 9 (PWM pin)
+const int BUTTON = 2;
+
+bool lampOn = false;
+bool lastBtn = HIGH;
+unsigned long lastSend = 0;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(BUTTON, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // commands from PC
+  if (Serial.available()) {
+    String cmd = Serial.readStringUntil(&#x27;\n&#x27;);
+    cmd.trim();
+    if (cmd == &quot;ON&quot;)  lampOn = true;
+    if (cmd == &quot;OFF&quot;) lampOn = false;
+    Serial.println(lampOn ? &quot;LAMP ON&quot; : &quot;LAMP OFF&quot;);
+  }
+
+  // button: press = ON / OFF
+  bool btn = digitalRead(BUTTON);
+  if (btn == LOW &amp;&amp; lastBtn == HIGH) {
+    lampOn = !lampOn;
+    Serial.println(lampOn ? &quot;LAMP ON&quot; : &quot;LAMP OFF&quot;);
+    delay(50);
+  }
+  lastBtn = btn;
+
+  // LED follows the light (Wokwi: small number = more light)
+  int light = analogRead(A0);
+  if (lampOn) analogWrite(LED, map(light, 0, 1023, 255, 0));
+  else        digitalWrite(LED, LOW);
+
+  // send light every 500 ms
+  if (millis() - lastSend &gt;= 500) {
+    lastSend = millis();
+    Serial.println(&quot;LIGHT &quot; + String(light));
+  }
+}
+</code></pre></details>
+  <details><summary>Java Swing: App.java</summary><pre><code>package lv.rnu.smartlamp;
+
+import com.fazecast.jSerialComm.SerialPort;
+import javax.swing.*;
+import java.awt.*;
+import java.util.Scanner;
+
+public class App {
+    static SerialPort port;
+    static JLabel status = new JLabel(&quot;Not connected&quot;);
+    static JLabel light = new JLabel(&quot;Light: -&quot;);
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame(&quot;Smart Lamp&quot;);
+        frame.setLayout(new GridLayout(0, 1, 5, 5));
+
+        JComboBox&lt;String&gt; ports = new JComboBox&lt;&gt;();
+        for (SerialPort p : SerialPort.getCommPorts()) ports.addItem(p.getSystemPortName());
+
+        JButton connect = new JButton(&quot;Connect&quot;);
+        JButton on = new JButton(&quot;LAMP ON&quot;);
+        JButton off = new JButton(&quot;LAMP OFF&quot;);
+
+        frame.add(ports);
+        frame.add(connect);
+        frame.add(on);
+        frame.add(off);
+        frame.add(light);
+        frame.add(status);
+
+        connect.addActionListener(e -&gt; {
+            if (port != null) {                       // Disconnect
+                port.closePort();
+                port = null;
+                connect.setText(&quot;Connect&quot;);
+                status.setText(&quot;Not connected&quot;);
+                return;
+            }
+            if (ports.getSelectedItem() == null) { status.setText(&quot;No port found&quot;); return; }
+            port = SerialPort.getCommPort((String) ports.getSelectedItem());
+            port.setBaudRate(9600);
+            if (!port.openPort()) { status.setText(&quot;Cannot open port&quot;); port = null; return; }
+            port.setComPortTimeouts(SerialPort.TIMEOUT_SCANNER, 0, 0);
+            connect.setText(&quot;Disconnect&quot;);
+            status.setText(&quot;Connected&quot;);
+            new Thread(App::readLoop).start();        // read Arduino messages in background
+        });
+
+        on.addActionListener(e -&gt; send(&quot;ON&quot;));
+        off.addActionListener(e -&gt; send(&quot;OFF&quot;));
+
+        frame.setSize(300, 300);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+
+    static void send(String cmd) {
+        if (port == null) { status.setText(&quot;Connect first!&quot;); return; }
+        byte[] data = (cmd + &quot;\n&quot;).getBytes();
+        port.writeBytes(data, data.length);
+    }
+
+    static void readLoop() {
+        SerialPort p = port;
+        Scanner in = new Scanner(p.getInputStream());
+        while (p.isOpen() &amp;&amp; in.hasNextLine()) {
+            String line = in.nextLine().trim();
+            SwingUtilities.invokeLater(() -&gt; {
+                if (line.startsWith(&quot;LIGHT &quot;)) light.setText(&quot;Light: &quot; + line.substring(6));
+                else status.setText(&quot;Arduino: &quot; + line);   // LAMP ON / LAMP OFF
+            });
+        }
+    }
+}
+</code></pre></details>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>How to run</h2>
+  <div class="cards">
+    <div class="card"><div class="num">1</div><p>Upload <code>arduino/SmartLamp/SmartLamp.ino</code> with Arduino IDE. Close the Serial Monitor.</p></div>
+    <div class="card"><div class="num">2</div><p>Run <code>java -jar release/smart-lamp.jar</code> (JDK 17+), or run <code>App</code> in IntelliJ.</p></div>
+    <div class="card"><div class="num">3</div><p>Choose the port → <b>Connect</b> → <b>LAMP ON</b> / <b>LAMP OFF</b>.</p></div>
+  </div>
+  <h3 style="margin-top:30px">Tests</h3>
+  <table>
+    <tr><th>Test</th><th>Expected result</th></tr>
+    <tr><td>Connect</td><td>Status "Connected", light value starts changing</td></tr>
+    <tr><td>LAMP ON / LAMP OFF</td><td>LED turns on / off, status shows "Arduino: LAMP ON / OFF"</td></tr>
+    <tr><td>Press the push button</td><td>Lamp switches, the window shows the new state</td></tr>
+    <tr><td>Cover the light sensor</td><td>The light value in the window changes</td></tr>
+    <tr><td>Button before connecting</td><td>"Connect first!"</td></tr>
+    <tr><td>Port already in use</td><td>"Cannot open port"</td></tr>
+  </table>
+</div></section>
+
+<footer><div class="wrap">Smart Lamp · Java Swing ↔ Arduino over USB Serial · Source code in this repository.</div></footer>
+</body>
+</html>
